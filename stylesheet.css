@@ -229,6 +229,11 @@ td > p:first-of-type a {
   color: #394FC1 !important;
 }
 
+.best-paper-note {
+  color: red !important;
+  font-weight: bold !important;
+}
+
 /* Preserve red text for special mentions like best paper nominations */
 #publications-table font[color="red"] strong {
   color: red !important;
@@ -308,4 +313,47 @@ em {
   background-color: #F2E8D8 !important;
   transition: all 0.2s ease-in-out;
   border-radius: 4px;
+}
+
+@media (max-width: 800px) {
+  body {
+    padding: 0 16px;
+  }
+
+  .pub-filter-menu {
+    display: block !important;
+    margin-top: 8px;
+    margin-left: 0 !important;
+    line-height: 1.8;
+  }
+
+  #publications-table tbody,
+  #publications-table tr,
+  #publications-table .tdimg,
+  #publications-table .tdcontent {
+    display: block;
+    width: 100% !important;
+  }
+
+  #publications-table .tdimg {
+    padding: 20px 20px 8px !important;
+  }
+
+  #publications-table .tdcontent {
+    padding: 8px 20px 24px !important;
+  }
+
+  #publications-table tr:hover {
+    transform: none !important;
+  }
+
+  #news-table td {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  #news-content ul {
+    padding-left: 18px;
+    margin-bottom: 0;
+  }
 }
