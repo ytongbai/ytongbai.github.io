@@ -89,9 +89,9 @@
     :root { --ink:#282828; --muted:#666; --blue:#394FC1; --line:#e3e6f2; }
     #publications-table tbody.hidden { display:none !important; }
     #pubs-all .badge { display:inline-block; font-size:12px; font-weight:bold; line-height:1.4; color:var(--blue); background:#e8ecfb; border-radius:4px; padding:1px 6px; margin-left:8px; vertical-align:1px; }
-    #pubs-all .tdimg img, #pubs-all .tdimg video { aspect-ratio:3/2; object-fit:contain; background:#fff; border:1px solid var(--line); border-radius:8px; padding:5px; box-sizing:border-box; }
-    /* 3:2 clips that fill the whole frame */
-    #pubs-all .tdimg video.fill, #pubs-all.by-area .pub-card .tdimg video.fill { object-fit:cover; padding:0; border:0; }
+    #pubs-all .tdimg img, #pubs-all .tdimg video { aspect-ratio:auto 16/9; background:#fff; border-radius:8px; box-sizing:border-box; }
+    #pubs-selected .tdimg video.clip { aspect-ratio:auto 16/9; border-radius:8px; }
+    #pubs-all .tdimg img { border:1px solid var(--line); padding:3px; }
     #pubs-all .year-header td { padding:30px 20px 4px !important; }
     #pubs-all .year-header:hover { background-color:transparent !important; box-shadow:none !important; transform:none !important; }
     .year-title { font-size:18px; font-weight:bold; line-height:1.3; color:var(--ink); padding-bottom:8px; border-bottom:1px solid var(--line); }
@@ -111,8 +111,10 @@
     #pubs-all.by-area { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px 14px; padding:0 20px; box-sizing:border-box; }
     #pubs-all.by-area tr.pub-card { display:flex; flex-direction:column; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:#fff; transition:box-shadow .25s ease, border-color .25s ease; }
     #pubs-all.by-area tr.pub-card:hover { border-color:#F2E8D8; }
-    #pubs-all.by-area .pub-card .tdimg { display:block; width:100% !important; padding:0 !important; position:relative; aspect-ratio:3/2; border-bottom:1px solid var(--line); box-sizing:border-box; }
-    #pubs-all.by-area .pub-card .tdimg img, #pubs-all.by-area .pub-card .tdimg video { display:block; aspect-ratio:auto; border:0; position:absolute; inset:0; width:100% !important; height:100% !important; max-width:none; object-fit:contain; border-radius:0 !important; padding:8px; box-sizing:border-box; }
+    #pubs-all.by-area .pub-card .tdimg { display:block; width:100% !important; padding:0 !important; position:relative; aspect-ratio:16/9; border-bottom:1px solid var(--line); box-sizing:border-box; }
+    #pubs-all.by-area .pub-card .tdimg img, #pubs-all.by-area .pub-card .tdimg video { display:block; aspect-ratio:auto; border:0; position:absolute; inset:0; width:100% !important; height:100% !important; max-width:none; object-fit:contain; border-radius:0 !important; padding:0; box-sizing:border-box; }
+    #pubs-all.by-area .pub-card .tdimg img { padding:6px; }
+    #pubs-all.by-area tr[data-id="lifting"] .tdimg video { background:#000; }
     #pubs-all.by-area .pub-card .tdcontent { display:flex; flex-direction:column; flex:1; width:100% !important; padding:12px 14px 13px !important; box-sizing:border-box; }
     #pubs-all.by-area .pub-card .tdcontent > p { display:none; }
     #pubs-all.by-area .pub-card-text { display:block; flex:1; }
@@ -261,10 +263,7 @@
         <table id="publications-table" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody id="pubs-selected">
           <tr>
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <video width="100%" controls poster="">
-                <source src="images/peva.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-              </video>
+              <video class="clip" src="images/peva_body_anim.mp4?v=4" poster="images/peva_body_anim_poster.jpg?v=4" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -311,7 +310,7 @@
 
           <tr>
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src='images/molecule.jpg'>
+              <video class="clip" src="images/kreiman2025transformers_anim.mp4" poster="images/kreiman2025transformers_anim_poster.jpg" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -334,7 +333,7 @@
 
           <tr>
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src='images/ssh.gif'>
+              <video class="clip" src="images/ssh_anim.mp4?v=2" poster="images/ssh_anim_poster.jpg?v=2" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -355,7 +354,7 @@
 
           <tr>
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src='images/tardis.jpg'>
+              <video class="clip" src="images/tardis_anim.mp4?v=3" poster="images/tardis_anim_poster.jpg?v=3" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -380,7 +379,7 @@
 
           <tr>
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src='images/bai2022point.png'>
+              <video class="clip" src="images/bai2022point_anim.mp4?v=8" poster="images/bai2022point_anim_poster.jpg?v=8" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -429,7 +428,7 @@
 
           <tr>
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src='images/kiva.png'>
+              <video class="clip" src="images/kiva_anim.mp4?v=2" poster="images/kiva_anim_poster.jpg?v=2" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -452,7 +451,7 @@
 
           <tr>
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src='images/mood.jpg'>
+              <img src="images/vibe_v2.webp" alt="" loading="lazy">
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -498,7 +497,7 @@
 
           <tr>
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src='images/bai2022masked.png'>
+              <video class="clip" src="images/bai2022masked_anim.mp4?v=2" poster="images/bai2022masked_anim_poster.jpg?v=2" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -521,7 +520,7 @@
 
           <tr>
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src='images/bai2020vitsVScnns.png'>
+              <video class="clip" src="images/bai2020vitsVScnns_anim.mp4" poster="images/bai2020vitsVScnns_anim_poster.jpg" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -544,7 +543,7 @@
 
           <tr>
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src='images/bai2020can.png'>
+              <video class="clip" src="images/bai2020can_anim.mp4?v=9" poster="images/bai2020can_anim_poster.jpg?v=9" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -573,7 +572,7 @@
 
           <tr>
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src='images/bai2019sp.png'>
+              <!-- 3D car model: "Car Concept" by Eric Chadwick / Darmstadt Graphics Group, CC BY 4.0 --><video class="clip" title="3D car model: Car Concept by Eric Chadwick / DGG, CC BY 4.0" src="images/bai2019sp_anim.mp4?v=11" poster="images/bai2019sp_anim_poster.jpg?v=11" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -596,7 +595,7 @@
 
           <tr>
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src='images/liu2019clevr.png'>
+              <video class="clip" src="images/clevr_anim.mp4?v=2" poster="images/clevr_anim_poster.jpg?v=2" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -620,10 +619,7 @@
         <tbody id="pubs-all" class="hidden">
           <tr data-id="peva" data-year="2025" data-date="2025-06-26">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <video width="100%" controls poster="">
-                <source src="images/peva.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-              </video>
+              <video class="clip" src="images/peva_body_anim.mp4?v=4" poster="images/peva_body_anim_poster.jpg?v=4" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -713,7 +709,7 @@
 
           <tr data-id="ssh" data-year="2026" data-date="2025-07">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/ssh.gif" alt="" loading="lazy">
+              <video class="clip" src="images/ssh_anim.mp4?v=2" poster="images/ssh_anim_poster.jpg?v=2" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -802,7 +798,7 @@
 
           <tr data-id="kreiman2025transformers" data-year="2025" data-date="2025-10-02">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/molecule_v2.webp" alt="" loading="lazy">
+              <video class="clip" src="images/kreiman2025transformers_anim.mp4" poster="images/kreiman2025transformers_anim_poster.jpg" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -912,7 +908,7 @@
 
           <tr data-id="videoae" data-year="2027" data-date="2026-10-21">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <video class="clip fill" src="images/videoae_anim.mp4?v=4" poster="images/videoae_anim_poster.jpg?v=4" muted loop playsinline preload="none"></video>
+              <video class="clip" src="images/videoae_anim.mp4?v=5" poster="images/videoae_anim_poster.jpg?v=5" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -935,7 +931,7 @@
 
           <tr data-id="graid" data-year="2025" data-date="2025-10-25">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/graid.webp" alt="" loading="lazy">
+              <video class="clip" src="images/graid_anim.mp4" poster="images/graid_anim_poster.jpg" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -978,7 +974,7 @@
 
           <tr data-id="tardis" data-year="2025" data-date="2025-06-12">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <video class="clip" src="images/tardis_anim.mp4?v=2" poster="images/tardis_anim_poster.jpg?v=2" muted loop playsinline preload="none"></video>
+              <video class="clip" src="images/tardis_anim.mp4?v=3" poster="images/tardis_anim_poster.jpg?v=3" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -1003,7 +999,7 @@
 
           <tr data-id="bai2022point" data-year="2022" data-date="2022-02">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/plrc_v2.webp" alt="" loading="lazy">
+              <video class="clip" src="images/bai2022point_anim.mp4?v=8" poster="images/bai2022point_anim_poster.jpg?v=8" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -1052,7 +1048,7 @@
 
           <tr data-id="diff_prop" data-year="2024" data-date="2023-06">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/diff_prop.jpg" alt="" loading="lazy">
+              <video class="clip" src="images/diff_prop_anim.mp4?v=3" poster="images/diff_prop_anim_poster.jpg?v=3" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -1074,7 +1070,7 @@
 
           <tr data-id="vl" data-year="2024" data-date="2024-11">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/vl.jpg" alt="" loading="lazy">
+              <video class="clip" src="images/vl_anim.mp4" poster="images/vl_anim_poster.jpg" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -1095,7 +1091,7 @@
 
           <tr data-id="kiva" data-year="2025" data-date="2024-07">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/kiva.png" alt="" loading="lazy">
+              <video class="clip" src="images/kiva_anim.mp4?v=2" poster="images/kiva_anim_poster.jpg?v=2" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -1164,7 +1160,7 @@
 
           <tr data-id="bai2022masked" data-year="2023" data-date="2022-08">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/bai2022masked.png" alt="" loading="lazy">
+              <video class="clip" src="images/bai2022masked_anim.mp4?v=2" poster="images/bai2022masked_anim_poster.jpg?v=2" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -1187,7 +1183,7 @@
 
           <tr data-id="bai2020vitsVScnns" data-year="2021" data-date="2021-11">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/bai2020vitsVScnns.png" alt="" loading="lazy">
+              <video class="clip" src="images/bai2020vitsVScnns_anim.mp4" poster="images/bai2020vitsVScnns_anim_poster.jpg" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -1210,7 +1206,7 @@
 
           <tr data-id="bai2020can" data-year="2020" data-date="2020-11">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/bai2020can.png" alt="" loading="lazy">
+              <video class="clip" src="images/bai2020can_anim.mp4?v=9" poster="images/bai2020can_anim_poster.jpg?v=9" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -1239,7 +1235,7 @@
 
           <tr data-id="yu2019c2fnas" data-year="2020" data-date="2019-12">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-                <img src="images/yu2019c2fnas.png" alt="" loading="lazy">
+                <video class="clip" src="images/yu2019c2fnas_anim.mp4" poster="images/yu2019c2fnas_anim_poster.jpg" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -1266,7 +1262,7 @@
 
           <tr data-id="bai2019sp" data-year="2019" data-date="2018-11">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/bai2019sp.png" alt="" loading="lazy">
+              <!-- 3D car model: "Car Concept" by Eric Chadwick / Darmstadt Graphics Group, CC BY 4.0 --><video class="clip" title="3D car model: Car Concept by Eric Chadwick / DGG, CC BY 4.0" src="images/bai2019sp_anim.mp4?v=11" poster="images/bai2019sp_anim_poster.jpg?v=11" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -1288,7 +1284,7 @@
 
           <tr data-id="liu2019clevr" data-year="2019" data-date="2019-01">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/liu2019clevr.png" alt="" loading="lazy">
+              <video class="clip" src="images/clevr_anim.mp4?v=2" poster="images/clevr_anim_poster.jpg?v=2" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -1331,7 +1327,7 @@
 
           <tr data-id="xiao2023mae" data-year="2023" data-date="2022-10-23">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/xiao2023mae.png" alt="" loading="lazy">
+              <video class="clip" src="images/xiao2023mae_anim.mp4" poster="images/xiao2023mae_anim_poster.jpg" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -1400,7 +1396,7 @@
 
           <tr data-id="visualtaskvectors" data-year="2024" data-date="2024-04">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/taskvec_v2.webp" alt="" loading="lazy">
+              <video class="clip" src="images/visualtaskvectors_anim.mp4?v=3" poster="images/visualtaskvectors_anim_poster.jpg?v=3" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -1423,7 +1419,7 @@
 
           <tr data-id="mgmatting" data-year="2021" data-date="2020-12">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/mat.png" alt="" loading="lazy">
+              <video class="clip" src="images/mgmatting_anim.mp4" poster="images/mgmatting_anim_poster.jpg" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -1445,7 +1441,7 @@
 
           <tr data-id="yu2021glance" data-year="2021" data-date="2021-06">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/gg.jpg" alt="" loading="lazy">
+              <video class="clip" src="images/yu2021glance_anim.mp4?v=2" poster="images/yu2021glance_anim_poster.jpg?v=2" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -1466,7 +1462,7 @@
 
           <tr data-id="wang2022cnn" data-year="2023" data-date="2022-06">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/rob_2.jpg" alt="" loading="lazy">
+              <video class="clip" src="images/wang2022cnn_anim.mp4" poster="images/wang2022cnn_anim_poster.jpg" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -1512,7 +1508,7 @@
 
           <tr data-id="coldstart" data-year="2023" data-date="2022-10-05">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/cold_start.jpg" alt="" loading="lazy">
+              <video class="clip" src="images/coldstart_anim.mp4" poster="images/coldstart_anim_poster.jpg" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -1534,7 +1530,7 @@
 
           <tr data-id="bio" data-year="2023" data-date="2023-10-20">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/bio.jpg" alt="" loading="lazy">
+              <video class="clip" src="images/bio_anim.mp4" poster="images/bio_anim_poster.jpg" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -1555,7 +1551,7 @@
 
           <tr data-id="vq3d" data-year="2025" data-date="2025-03">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/3d.jpg" alt="" loading="lazy">
+              <video class="clip" src="images/vq3d_anim.mp4" poster="images/vq3d_anim_poster.jpg" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -1576,7 +1572,7 @@
 
           <tr data-id="fastadvprop" data-year="2022" data-date="2022-04">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/fastadvprop_v2.webp" alt="" loading="lazy">
+              <video class="clip" src="images/fastadvprop_anim.mp4" poster="images/fastadvprop_anim_poster.jpg" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -1621,7 +1617,7 @@
 
           <tr data-id="maeefficient" data-year="2024" data-date="2022-05">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/maeefficient.webp" alt="" loading="lazy">
+              <video class="clip" src="images/maeefficient_anim.mp4" poster="images/maeefficient_anim_poster.jpg" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -1640,30 +1636,10 @@
             </td>
           </tr>
 
-          <tr data-id="pansharpening" data-year="2023" data-date="2023-10-04">
-            <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/pansharpening.webp" alt="" loading="lazy">
-            </td>
-            <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
-              <p>
-                <a href="https://arxiv.org/abs/2310.02718">
-                  <papertitle>Understanding Pan-Sharpening via Generalized Inverse</papertitle>
-                </a>
-                <br>
-                <span class="author-name">Shiqi Liu</span>, <span class="author-name">Yihua Tan</span>, <span class="author-name yutong-bai">Yutong Bai</span>, <span class="author-name">Alan Yuille</span>
-                <br>
-                <span class="venue">arXiv 2023</span>
-                <br>
-              </p>
-              <div class="paper">
-                <a href="https://arxiv.org/abs/2310.02718">paper</a>
-              </div>
-            </td>
-          </tr>
 
           <tr data-id="transfg" data-year="2022" data-date="2021-03-14">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/transfg.webp" alt="" loading="lazy">
+              <video class="clip" src="images/transfg_anim.mp4?v=2" poster="images/transfg_anim_poster.jpg?v=2" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -1684,7 +1660,7 @@
 
           <tr data-id="catenorm" data-year="2022" data-date="2021-03-29">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/catenorm.webp" alt="" loading="lazy">
+              <video class="clip" src="images/catenorm_anim.mp4" poster="images/catenorm_anim_poster.jpg" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -1705,7 +1681,7 @@
 
           <tr data-id="partdiscovery" data-year="2020" data-date="2020-12">
             <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
-              <img src="images/partdiscovery.webp" alt="" loading="lazy">
+              <video class="clip" src="images/partdiscovery_anim.mp4" poster="images/partdiscovery_anim_poster.jpg" muted loop playsinline preload="none"></video>
             </td>
             <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
               <p>
@@ -1854,7 +1830,7 @@ function showByArea(key) {
 
 // Looping clips load and play only while their row is shown
 function playVisibleClips() {
-  pubsAll.querySelectorAll('video.clip').forEach(v => {
+  document.querySelectorAll('#publications-table video.clip').forEach(v => {
     if (v.offsetParent) { v.muted = true; v.play().catch(() => {}); } else { v.pause(); }
   });
 }
