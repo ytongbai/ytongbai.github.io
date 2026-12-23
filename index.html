@@ -101,7 +101,7 @@
     .area-tabs { display:flex; flex-wrap:wrap; column-gap:30px; border-bottom:1px solid var(--line); }
     .area-tab { font:inherit; font-size:16px !important; border:0; border-radius:0; border-bottom:2px solid transparent; margin-bottom:-1px; background:none; padding:9px 0 10px; cursor:pointer; color:var(--muted); white-space:nowrap; transition:color .15s, border-color .15s; }
     .area-tab:hover, .area-tab:focus-visible { color:var(--blue); background:#F2E8D8; }
-    .area-tab[data-area="other"] { margin-left:auto; }
+    .area-tab[data-area="science"] { margin-left:auto; }
     .area-tab[aria-pressed="true"] { color:var(--blue); font-weight:bold; border-bottom-color:var(--blue); }
     .area-now { padding-top:18px; }
     .area-title { font-size:18px; font-weight:bold; line-height:1.35; margin-bottom:3px; }
@@ -126,7 +126,7 @@
     #pubs-all.by-area .pub-card .paper { margin-top:9px; font-size:14px; line-height:1.5; }
     #pubs-all.by-area .pub-card .paper a { font-size:14px !important; }
     @media (max-width: 800px) { #pubs-all.by-area { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    @media (max-width: 520px) { #pubs-all.by-area { grid-template-columns:minmax(0,1fr); } .area-tabs { column-gap:22px; } .area-tab[data-area="other"] { margin-left:0; } }
+    @media (max-width: 520px) { #pubs-all.by-area { grid-template-columns:minmax(0,1fr); } .area-tabs { column-gap:22px; } .area-tab[data-area="science"] { margin-left:0; } }
     .pub-card-text .v { display:flex; flex-wrap:wrap; align-items:center; gap:3px 8px; }
     #pubs-all .pub-card-text .badge { margin-left:0; }
     /* dagger mark with a short stem, sized to match the asterisk */
@@ -792,6 +792,29 @@
                 <a href="https://arxiv.org/abs/2610.21179">paper</a> &nbsp;/&nbsp;
                 <a href="https://anneharrington.github.io/judging-the-judges/">project page</a> &nbsp;/&nbsp;
                 <a href="https://github.com/michael-tyl/RaRE">code</a>
+              </div>
+            </td>
+          </tr>
+
+          <tr data-id="chi0" data-year="2026" data-date="2026-12-21">
+            <td class="tdimg" style="padding:20px;width:26%;vertical-align:top">
+              <video class="clip" src="images/chi0_anim.mp4?v=3" poster="images/chi0_anim_poster.jpg?v=3" muted loop playsinline preload="none"></video>
+            </td>
+            <td class="tdcontent" style="padding:20px;width:74%;vertical-align:top">
+              <p>
+                <a href="https://arxiv.org/abs/2612.35451">
+                  <papertitle>χ₀: Empirical Laws Guide Atomistic Modeling at Scale</papertitle>
+                </a>
+                <br>
+                <span class="author-name"><a href="https://people.eecs.berkeley.edu/~ericqu/">Eric Qu</a></span>*, <span class="author-name"><a href="https://tkreiman.github.io/">Tobias Kreiman</a></span>*, <span class="author-name">Kelvin Lee</span>, <span class="author-name">Atul Thakur</span>, <span class="author-name yutong-bai">Yutong Bai</span>, <span class="author-name"><a href="https://a1k12.github.io/">Aditi S. Krishnapriyan</a></span>
+                <br>
+                <span class="venue">arXiv 2026</span>
+                <br>
+              </p>
+              <div class="paper">
+                <a href="https://arxiv.org/abs/2612.35451">paper</a> &nbsp;/&nbsp;
+                <a href="https://ask-berkeley.github.io/chi/">project page</a> &nbsp;/&nbsp;
+                <a href="https://github.com/ASK-Berkeley/chi">code</a>
               </div>
             </td>
           </tr>
@@ -1782,22 +1805,23 @@ const AREAS = [
   ['action',  'Act', 'Rethinking the Nature of Action', 'Action as a continuous, embodied process whose meaning depends on context.', ['peva']],
   ['reason',  'Reason', 'Reasoning and Verification', 'What lets one conclusion become the premise for the next?', ['ssh']],
   ['cl',      'Continual Learning', 'Improving All Three through Continual Learning', 'Turning what the system sees, does, and concludes into lasting gains in competence.', ['clreq', 'streaming']],
-  ['other',   'Other', 'Other Collaborations', 'Medical imaging, 3D, and image processing.', []]
+  ['science', 'Scientific Discovery', 'Scientific Discovery', 'Learning across chemistry, medicine, neuroscience, and developmental psychology.', ['chi0', 'kreiman2025transformers', 'pillar0', 'mochi', 'kiva', 'bio']]
 ];
 // Every direction lists all of its related papers; a paper may be in several.
-// Papers in none of them go to "Other".
+// Add every new paper to at least one list, or it will not show in this view.
 const AREA_PAPERS = {
   observe: ['lvm', 'bai2020can', 'bai2022point', 'bai2022masked', 'maeefficient', 'vl', 'visualtaskvectors', 'reorder',
             'bai2020vitsVScnns', 'wang2022cnn', 'bai2023coke', 'fastadvprop', 'yu2021glance', 'transfg', 'partdiscovery',
-            'bai2019sp', 'xiao2023mae', 'coldstart', 'kreiman2025transformers', 'mood', 'mochi', 'avodyssey',
-            'peva', 'tardis', 'videoae', 'streaming'],
+            'bai2019sp', 'xiao2023mae', 'coldstart', 'chi0', 'kreiman2025transformers', 'mood', 'mochi', 'avodyssey',
+            'peva', 'tardis', 'videoae', 'streaming', 'vq3d', 'mgmatting'],
   action:  ['peva', 'lifting', 'awam', 'videoae', 'tardis', 'llarva', 'trex', 'steering', 'playful', 'pivot', 'dualexam'],
   reason:  ['ssh', 'seriality', 'alphaone', 'judges', 'pivot', 'dualexam', 'graid', 'avodyssey', 'kiva', 'mochi',
             'liu2019clevr', 'bai2020vitsVScnns', 'wang2022cnn', 'bai2023coke', 'diff_prop'],
-  cl:      ['clreq', 'streaming', 'playful', 'awam', 'pivot', 'dualexam', 'judges']
+  cl:      ['clreq', 'streaming', 'playful', 'awam', 'pivot', 'dualexam', 'judges'],
+  science: ['chi0', 'kreiman2025transformers', 'pillar0', 'mochi', 'kiva', 'bio', 'coldstart', 'xiao2023mae', 'catenorm', 'yu2019c2fnas']
 };
 function inArea(id, key) {
-  return key === 'other' ? !Object.values(AREA_PAPERS).some(list => list.includes(id)) : AREA_PAPERS[key].includes(id);
+  return AREA_PAPERS[key].includes(id);
 }
 let currentArea = 'observe';  // direction shown first
 
